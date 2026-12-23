@@ -1,94 +1,19 @@
-# Raízes do Nordeste – Modelagem de Dados
+# Modelagem de dados
 
-## 1. Objetivo
+O banco SQLite persistente utiliza nove tabelas. Valores monetários são armazenados em centavos inteiros. Os diagramas representam as tabelas implantadas no banco do protótipo.
 
-Organizar os dados necessários à gestão de pedidos, produtos, unidades, estoque e pagamentos simulados.
+![DER](diagrama_der.png)
 
-## 2. Entidades candidatas
-
-- Clientes
-- Unidades
-- Produtos
-- Estoque
-- Pedidos
-- Itens do pedido
-- Pagamentos
-- Usuários
-
-## 3. Modelagem a definir
-
-- Atributos das entidades
-- Chaves primárias e estrangeiras
-- Relacionamentos e cardinalidades
-- Regras de negócio
-- Diagrama Entidade-Relacionamento (DER)
-
-## 4. Fluxo prioritário
-
-Registro do pedido, validação dos dados, pagamento simulado e atualização do status.
-
-## 5. Conceitos de modelagem
-
-- PK: chave primária.
-- FK: chave estrangeira.
-- 1:N: relacionamento de um para muitos.
-
-## 6. Relacionamentos iniciais para análise
-
-- Unidade e Estoque.
-- Estoque e Produto.
-- Unidade e Pedido.
-- Pedido e Item do Pedido.
-- Produto e Item do Pedido.
-- Pedido e Pagamento.
-
-## 7. Conferência da modelagem
-
-- Identificar chaves primárias e estrangeiras.
-- Definir atributos das entidades.
-- Validar cardinalidades.
-- Verificar restrições de integridade.
-- Considerar os canais de atendimento.
-
-## 8. Esquema conceitual preliminar
-
-```mermaid
-erDiagram
-UNIDADE ||--o{ ESTOQUE : possui
-PRODUTO ||--o{ ESTOQUE : compoe
-UNIDADE ||--o{ PEDIDO : recebe
-PEDIDO ||--|{ ITEM_PEDIDO : contem
-PRODUTO ||--o{ ITEM_PEDIDO : integra
-```
-
-Esquema parcial para estudo dos relacionamentos.
-
-## 9. Dicionário de dados preliminar
-
-### Produto - catálogo demonstrativo
-
-| Campo | Tipo no SQLite | Finalidade |
+| Tabela | Chave primária | Relacionamentos e restrições |
 |---|---|---|
-| id | INTEGER | Identificador do produto |
-| nome | TEXT | Nome do produto |
-| descricao | TEXT | Descrição do produto |
-| preco | TEXT | Valor comercial, validado como Decimal em Python |
-| ativo | INTEGER | Situação do cadastro |
+| usuarios | id | email único; senha_hash; perfil |
+| unidades | id | nome e endereço obrigatórios |
+| produtos | id | preco_centavos > 0; ativo 0 ou 1 |
+| estoque | unidade_id + produto_id | FK unidades e produtos; quantidade >= 0 |
+| pedidos | id | FK cliente_id (opcional no esquema) e unidade_id; canalPedido obrigatório; total >= 0 |
+| itens_pedido | id | FK pedido_id e produto_id; quantidade > 0 |
+| pagamentos | id | FK pedido_id único; valor > 0; um registro por pedido |
+| sessoes | token_hash | FK usuario_id; validade em timestamp |
+| auditoria | id | FK usuario_id; ação, identificador opcional e data |
 
-### Canal de atendimento
-
-Valores previstos no roteiro:
-
-- APP
-- TOTEM
-- BALCAO
-- PICKUP
-- WEB
-
-O campo canalPedido deve identificar a origem do pedido e permitir consultas filtradas por canal.
-
-## 10. Situação da modelagem
-
-Material preliminar elaborado com apoio de inteligência artificial.
-
-Os atributos, as restrições e os relacionamentos deverão ser validados na implementação definitiva.
+A API exige usuário autenticado para criar pedidos. O canalPedido aceita APP, TOTEM, BALCAO, PICKUP e WEB. O estoque só é debitado após aprovação do pagamento mock; a transação de pagamento verifica disponibilidade novamente. Um pedido cancelado ou confirmado não pode ser pago outra vez.

@@ -1,0 +1,170 @@
+[
+  {
+    "teste": "T01 Login administrador",
+    "metodo": "POST",
+    "endpoint": "/auth/login",
+    "status_esperado": 200,
+    "status_observado": 200,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T02 Cadastro de cliente",
+    "metodo": "POST",
+    "endpoint": "/usuarios",
+    "status_esperado": 201,
+    "status_observado": 201,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T03 Login cliente",
+    "metodo": "POST",
+    "endpoint": "/auth/login",
+    "status_esperado": 200,
+    "status_observado": 200,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T04 Acesso sem token",
+    "metodo": "GET",
+    "endpoint": "/pedidos",
+    "status_esperado": 401,
+    "status_observado": 401,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T05 Cliente sem permissao administrativa",
+    "metodo": "POST",
+    "endpoint": "/unidades",
+    "status_esperado": 403,
+    "status_observado": 403,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T06 Cadastro de unidade",
+    "metodo": "POST",
+    "endpoint": "/unidades",
+    "status_esperado": 201,
+    "status_observado": 201,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T07 Cadastro de produto",
+    "metodo": "POST",
+    "endpoint": "/produtos",
+    "status_esperado": 201,
+    "status_observado": 201,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T08 Entrada de estoque",
+    "metodo": "POST",
+    "endpoint": "/estoque/movimentar",
+    "status_esperado": 200,
+    "status_observado": 200,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T09 Consulta de cardapio por unidade",
+    "metodo": "GET",
+    "endpoint": "/produtos?unidade_id=1",
+    "status_esperado": 200,
+    "status_observado": 200,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T10 Pedido sem canal",
+    "metodo": "POST",
+    "endpoint": "/pedidos",
+    "status_esperado": 422,
+    "status_observado": 422,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T11 Quantidade invalida",
+    "metodo": "POST",
+    "endpoint": "/pedidos",
+    "status_esperado": 422,
+    "status_observado": 422,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T12 Produto inexistente",
+    "metodo": "POST",
+    "endpoint": "/pedidos",
+    "status_esperado": 404,
+    "status_observado": 404,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T13 Estoque insuficiente",
+    "metodo": "POST",
+    "endpoint": "/pedidos",
+    "status_esperado": 409,
+    "status_observado": 409,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T14 Criacao de pedido",
+    "metodo": "POST",
+    "endpoint": "/pedidos",
+    "status_esperado": 201,
+    "status_observado": 201,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T15 Consulta por canal",
+    "metodo": "GET",
+    "endpoint": "/pedidos?canalPedido=APP",
+    "status_esperado": 200,
+    "status_observado": 200,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T16 Pagamento aprovado",
+    "metodo": "POST",
+    "endpoint": "/pagamentos/1",
+    "status_esperado": 201,
+    "status_observado": 201,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T17 Consulta do estoque atualizado",
+    "metodo": "GET",
+    "endpoint": "/estoque/1",
+    "status_esperado": 200,
+    "status_observado": 200,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T18 Pagamento duplicado",
+    "metodo": "POST",
+    "endpoint": "/pagamentos/1",
+    "status_esperado": 409,
+    "status_observado": 409,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T19 Criacao de pedido para recusa",
+    "metodo": "POST",
+    "endpoint": "/pedidos",
+    "status_esperado": 201,
+    "status_observado": 201,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T20 Pagamento recusado",
+    "metodo": "POST",
+    "endpoint": "/pagamentos/2",
+    "status_esperado": 201,
+    "status_observado": 201,
+    "resultado": "APROVADO"
+  },
+  {
+    "teste": "T21 Auditoria do pagamento",
+    "metodo": "GET",
+    "endpoint": "/auditoria",
+    "status_esperado": 200,
+    "status_observado": 200,
+    "resultado": "APROVADO"
+  }
+]

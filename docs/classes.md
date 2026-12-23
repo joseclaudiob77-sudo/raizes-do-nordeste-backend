@@ -1,37 +1,5 @@
-# Modelagem de Classes - Estudo Preliminar
+# Diagrama de classes e modelos de entrada
 
-## Classe Produto
+![Classes](diagrama_classes.png)
 
-Atributos:
-- nome
-- descricao
-- preco
-- ativo
-
-## Representacao grafica
-
-```mermaid
-classDiagram
-    class Produto {
-        +str nome
-        +str descricao
-        +Decimal preco
-        +bool ativo
-    }
-```
-
-## Classes candidatas
-
-- Cliente
-- Usuario
-- Unidade
-- Estoque
-- Pedido
-- ItemPedido
-- Pagamento
-
-## Observacao
-
-Modelagem preliminar para estudo e orientacao.
-As classes e seus relacionamentos devem ser
-validados na implementacao definitiva.
+Os modelos Pydantic da pasta domain validam os contratos de entrada, e a camada application implementa serviços como funções, não classes de entidade ORM. ItemPedido é componente de PedidoCriar; CanalPedido restringe o canal de origem. Os identificadores relacionam dados nas tabelas representadas no DER.
