@@ -1,175 +1,94 @@
-\# Raízes do Nordeste – Modelagem de Dados
+# Raízes do Nordeste – Modelagem de Dados
 
+## 1. Objetivo
 
+Organizar os dados necessários à gestão de pedidos, produtos, unidades, estoque e pagamentos simulados.
 
-\## 1. Objetivo
+## 2. Entidades candidatas
 
-Organizar os dados necessários à gestão de pedidos,
+- Clientes
+- Unidades
+- Produtos
+- Estoque
+- Pedidos
+- Itens do pedido
+- Pagamentos
+- Usuários
 
-produtos, unidades, estoque e pagamentos simulados.
+## 3. Modelagem a definir
 
+- Atributos das entidades
+- Chaves primárias e estrangeiras
+- Relacionamentos e cardinalidades
+- Regras de negócio
+- Diagrama Entidade-Relacionamento (DER)
 
+## 4. Fluxo prioritário
 
-\## 2. Entidades candidatas
+Registro do pedido, validação dos dados, pagamento simulado e atualização do status.
 
-\- Clientes
+## 5. Conceitos de modelagem
 
-\- Unidades
+- PK: chave primária.
+- FK: chave estrangeira.
+- 1:N: relacionamento de um para muitos.
 
-\- Produtos
+## 6. Relacionamentos iniciais para análise
 
-\- Estoque
+- Unidade e Estoque.
+- Estoque e Produto.
+- Unidade e Pedido.
+- Pedido e Item do Pedido.
+- Produto e Item do Pedido.
+- Pedido e Pagamento.
 
-\- Pedidos
+## 7. Conferência da modelagem
 
-\- Itens do pedido
+- Identificar chaves primárias e estrangeiras.
+- Definir atributos das entidades.
+- Validar cardinalidades.
+- Verificar restrições de integridade.
+- Considerar os canais de atendimento.
 
-\- Pagamentos
-
-\- Usuários
-
-
-
-\## 3. Modelagem a definir
-
-\- Atributos das entidades
-
-\- Chaves primárias e estrangeiras
-
-\- Relacionamentos e cardinalidades
-
-\- Regras de negócio
-
-\- Diagrama entidade-relacionamento (DER)
-
-
-
-\## 4. Fluxo prioritário
-
-Registro do pedido, validação dos dados,
-
-pagamento simulado e atualização do status.
-
-
-
-
-
-\## 5. Conceitos para elaboracao do DER
-
-
-
-PK - Chave primaria: identifica cada registro.
-
-
-
-FK - Chave estrangeira: relaciona registros de
-
-entidades diferentes.
-
-
-
-Cardinalidade 1:N - Um registro pode estar
-
-relacionado a varios registros de outra entidade.
-
-
-
-\## 6. Relacionamentos iniciais para analise
-
-
-
-\- Unidade e Estoque.
-
-\- Estoque e Produto.
-
-\- Unidade e Pedido.
-
-\- Pedido e Item do Pedido.
-
-\- Produto e Item do Pedido.
-
-\- Pedido e Pagamento.
-
-
-
-\## 7. Conferencia da modelagem
-
-
-
-\- Identificar as chaves primarias e estrangeiras.
-
-\- Definir os atributos de cada entidade.
-
-\- Validar as cardinalidades.
-
-\- Verificar as restricoes de integridade.
-
-\- Considerar o canal de origem de cada pedido.
-
-
-
-
-
-\## 8. Esquema conceitual preliminar
-
-
+## 8. Esquema conceitual preliminar
 
 ```mermaid
-
 erDiagram
-
-&#x20;   UNIDADE ||--o{ ESTOQUE : possui
-
-&#x20;   PRODUTO ||--o{ ESTOQUE : compoe
-
-&#x20;   UNIDADE ||--o{ PEDIDO : recebe
-
-&#x20;   PEDIDO ||--|{ ITEM\_PEDIDO : contem
-
-&#x20;   PRODUTO ||--o{ ITEM\_PEDIDO : integra
-
+UNIDADE ||--o{ ESTOQUE : possui
+PRODUTO ||--o{ ESTOQUE : compoe
+UNIDADE ||--o{ PEDIDO : recebe
+PEDIDO ||--|{ ITEM_PEDIDO : contem
+PRODUTO ||--o{ ITEM_PEDIDO : integra
 ```
-
-
 
 Esquema parcial para estudo dos relacionamentos.
 
-Os atributos, as chaves e as demais entidades
+## 9. Dicionário de dados preliminar
 
-deverao ser validados na modelagem definitiva.
+### Produto - catálogo demonstrativo
 
-
-
-
-
-
-
-## 9. Dicionario de dados preliminar
-
-### Produto - campos do catalogo demonstrativo
-
-| Campo | Tipo | Finalidade |
+| Campo | Tipo no SQLite | Finalidade |
 |---|---|---|
 | id | INTEGER | Identificador do produto |
 | nome | TEXT | Nome do produto |
-| descricao | TEXT | Descricao do produto |
-| preco | DECIMAL | Valor de comercializacao |
-| ativo | BOOLEAN | Situacao do cadastro |
+| descricao | TEXT | Descrição do produto |
+| preco | TEXT | Valor comercial, validado como Decimal em Python |
+| ativo | INTEGER | Situação do cadastro |
 
-Observacao: no exemplo SQLite executado, o preco
-foi armazenado como texto e convertido para Decimal
-na validacao em Python.
+### Canal de atendimento
 
-### Canal de atendimento - requisito obrigatorio
+Valores previstos no roteiro:
 
-O roteiro determina o registro do campo canalPedido.
-
-Valores previstos:
 - APP
 - TOTEM
 - BALCAO
 - PICKUP
 - WEB
 
-O campo deve permitir identificar a origem do pedido
-e possibilitar consultas filtradas por canal.
+O campo canalPedido deve identificar a origem do pedido e permitir consultas filtradas por canal.
+
+## 10. Situação da modelagem
+
+Material preliminar elaborado com apoio de inteligência artificial.
+
+Os atributos, as restrições e os relacionamentos deverão ser validados na implementação definitiva.
